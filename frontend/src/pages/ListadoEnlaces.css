@@ -1,0 +1,259 @@
+.listado-enlaces-container {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.listado-enlaces-card {
+  background: white;
+  border-radius: 15px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 1200px;
+  animation: slideUp 0.5s ease-out;
+}
+
+.listado-enlaces-card h1 {
+  color: #667eea;
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+  justify-content: center;
+}
+
+.btn-recargar {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-recargar:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+.btn-recargar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message {
+  padding: 15px;
+  background-color: #fee;
+  color: #c33;
+  border-left: 4px solid #c33;
+  border-radius: 4px;
+  margin: 20px 0;
+  font-size: 14px;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+  font-size: 16px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+}
+
+.empty-state p {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.empty-state small {
+  font-size: 14px;
+  color: #bbb;
+}
+
+.tabla-responsive {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.tabla-enlaces {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tabla-enlaces thead {
+  background-color: #f5f5f5;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.tabla-enlaces th {
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+}
+
+.tabla-enlaces tbody tr {
+  border-bottom: 1px solid #e0e0e0;
+  transition: background-color 0.2s ease;
+}
+
+.tabla-enlaces tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.tabla-enlaces td {
+  padding: 15px;
+  vertical-align: middle;
+}
+
+.col-imagen {
+  width: 120px;
+  text-align: center;
+}
+
+.imagen-preview {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #e0e0e0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tabla-enlaces tbody tr:hover .imagen-preview {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.col-url-original a {
+  color: #667eea;
+  text-decoration: none;
+  word-break: break-word;
+  transition: color 0.3s ease;
+}
+
+.col-url-original a:hover {
+  color: #764ba2;
+  text-decoration: underline;
+}
+
+.col-enlace-acortado code {
+  background-color: #f0f0f0;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  color: #333;
+}
+
+.col-descripcion {
+  max-width: 200px;
+  color: #666;
+}
+
+.col-accesos {
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.col-acciones {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.btn-accion {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.btn-copiar-sm {
+  background-color: #e8e8ff;
+  color: #667eea;
+}
+
+.btn-copiar-sm:hover {
+  background-color: #667eea;
+  color: white;
+}
+
+.btn-abrir {
+  background-color: #ffe8e8;
+  color: #c33;
+}
+
+.btn-abrir:hover {
+  background-color: #c33;
+  color: white;
+}
+
+@media (max-width: 1024px) {
+  .tabla-enlaces {
+    font-size: 12px;
+  }
+
+  .tabla-enlaces th,
+  .tabla-enlaces td {
+    padding: 10px;
+  }
+
+  .col-descripcion {
+    max-width: 100px;
+  }
+}
+
+@media (max-width: 768px) {
+  .listado-enlaces-card {
+    padding: 20px;
+  }
+
+  .tabla-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tabla-enlaces {
+    font-size: 11px;
+  }
+
+  .tabla-enlaces th,
+  .tabla-enlaces td {
+    padding: 8px 5px;
+  }
+
+  .col-url-original {
+    max-width: 150px;
+  }
+
+  .col-descripcion {
+    display: none;
+  }
+}
